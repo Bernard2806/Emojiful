@@ -29,21 +29,24 @@ jobs:
         run: chmod +x ./gradlew
       - name: build
         run: ./gradlew build
+      - name: Collect jars
+        run: |
+          mkdir -p release
+          find Fabric/build/libs -maxdepth 1 -name '*.jar' \
+            ! -name '*-sources.jar' ! -name '*-javadoc.jar' \
+            -exec cp {} release/ \;
+          ls -la release
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
           name: emojiful-fabric-26.2
-          path: |
-            Fabric/build/libs/!(*-@(javadoc|sources)).jar
-            Fabric/build/libs/*-@(javadoc|sources).jar
+          path: release/*.jar
           if-no-files-found: error
       - name: Create GitHub Release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: |
-            Fabric/build/libs/!(*-@(javadoc|sources)).jar
-            Fabric/build/libs/*-@(javadoc|sources).jar
+          files: release/*.jar
           generate_release_notes: true
           name: ${{ github.ref_name }}
           body: "Emojiful for Minecraft 26.2 (Fabric)."
