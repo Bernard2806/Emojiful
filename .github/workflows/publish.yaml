@@ -4,6 +4,10 @@ on:
   create:
     tag:
       - '*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -25,6 +29,14 @@ jobs:
         run: chmod +x ./gradlew
       - name: build
         run: ./gradlew build
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: emojiful-fabric-26.2
+          path: |
+            Fabric/build/libs/!(*-@(javadoc|sources)).jar
+            Fabric/build/libs/*-@(javadoc|sources).jar
+          if-no-files-found: error
       - name: Publish Minecraft Mods Fabric
         uses: Kir-Antipov/mc-publish@v3.3.1
         with:
@@ -40,25 +52,17 @@ jobs:
           loaders: |
             fabric
           game-versions: |
-            26.1.2
+            26.2
           java: 25
           name: ""
-          changelog: "https://github.com/InnovativeOnlineIndustries/Emojiful/commits/26.1.2"
-      - name: Publish Minecraft Mods NeoForge
-        uses: Kir-Antipov/mc-publish@v3.3.1
+          changelog: "https://github.com/InnovativeOnlineIndustries/Emojiful/commits/26.2"
+      - name: Create GitHub Release
+        if: github.event_name == 'create'
+        uses: softprops/action-gh-release@v2
         with:
-          curseforge-id: 284324
-          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
-          modrinth-id: 72GXx2MO
-          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
           files: |
-            NeoForge/build/libs/!(*-@(javadoc|sources)).jar
-            NeoForge/build/libs/*-@(javadoc|sources).jar
-          version-type: beta
-          environment: client | server
-          loaders: neoforge
-          game-versions: |
-            26.1.2
-          java: 25
-          name: ""
-          changelog: "https://github.com/InnovativeOnlineIndustries/Emojiful/commits/26.1.2"
+            Fabric/build/libs/!(*-@(javadoc|sources)).jar
+            Fabric/build/libs/*-@(javadoc|sources).jar
+          generate_release_notes: true
+          name: ${{ github.ref_name }}
+          body: "Emojiful for Minecraft 26.2 (Fabric)."

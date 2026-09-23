@@ -27,11 +27,11 @@ public class ForgeClientHandler {
         }
         if (event.getNewScreen() instanceof InBedChatScreen){
             event.setCanceled(true);
-            Minecraft.getInstance().setScreen(new EmojifulBedChatScreen());
+            Minecraft.getInstance().gui.setScreen(new EmojifulBedChatScreen());
         }
         else if (event.getNewScreen() instanceof ChatScreen chatScreen) {
             event.setCanceled(true);
-            Minecraft.getInstance().setScreen(new EmojifulChatScreen(chatScreen.initial));
+            Minecraft.getInstance().gui.setScreen(new EmojifulChatScreen(chatScreen.initial));
         }
     }
 }

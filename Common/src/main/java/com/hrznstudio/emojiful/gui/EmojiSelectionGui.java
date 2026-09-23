@@ -112,7 +112,7 @@ public class EmojiSelectionGui extends IDrawableGuiListener {
                     if (category.equals(firstCategory)) {
                         guiGraphics.fill(rec.getX() - 1, rec.getY() - 2, rec.getX() + rec.getWidth(), rec.getY() + rec.getHeight() - 1, -2130706433);
                     }
-                    if (rec.contains((int) lastMouseX, (int) lastMouseY) && Minecraft.getInstance().screen != null) {
+                    if (rec.contains((int) lastMouseX, (int) lastMouseY) && Minecraft.getInstance().gui.screen() != null) {
                         guiGraphics.setTooltipForNextFrame(MutableComponent.create(new PlainTextContents.LiteralContents(category.name())), (int) lastMouseX, (int) lastMouseY);
                     }
                     if (ClientEmojiHandler.SORTED_EMOJIS_FOR_SELECTION.containsKey(category) && ClientEmojiHandler.SORTED_EMOJIS_FOR_SELECTION.get(category).size() > 0) {
