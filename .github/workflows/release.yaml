@@ -1,8 +1,8 @@
-name: Publish action
+name: Release
 
 on:
-  create:
-    tag:
+  push:
+    tags:
       - '*'
   workflow_dispatch:
 
@@ -37,27 +37,8 @@ jobs:
             Fabric/build/libs/!(*-@(javadoc|sources)).jar
             Fabric/build/libs/*-@(javadoc|sources).jar
           if-no-files-found: error
-      - name: Publish Minecraft Mods Fabric
-        uses: Kir-Antipov/mc-publish@v3.3.1
-        with:
-          curseforge-id: 284324
-          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
-          modrinth-id: 72GXx2MO
-          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
-          files: |
-            Fabric/build/libs/!(*-@(javadoc|sources)).jar
-            Fabric/build/libs/*-@(javadoc|sources).jar
-          version-type: beta
-          environment: client | server
-          loaders: |
-            fabric
-          game-versions: |
-            26.2
-          java: 25
-          name: ""
-          changelog: "https://github.com/InnovativeOnlineIndustries/Emojiful/commits/26.2"
       - name: Create GitHub Release
-        if: github.event_name == 'create'
+        if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
           files: |
