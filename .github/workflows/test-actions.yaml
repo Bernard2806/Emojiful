@@ -1,0 +1,10 @@
+name: Test Actions
+on:
+  workflow_dispatch:
+  push:
+    branches: [1.20]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "actions work"
