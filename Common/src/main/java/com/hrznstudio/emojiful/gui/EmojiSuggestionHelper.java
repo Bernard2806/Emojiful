@@ -63,10 +63,9 @@ public class EmojiSuggestionHelper extends IDrawableGuiListener {
 
     @Override
     public boolean keyPressed(KeyEvent event) {
-        int keyCode = event.key();
         if (this.suggestions != null && this.suggestions.onKeyPressed(event)) {
             return true;
-        } else if (keyCode == 258) {
+        } else if (event.isCycleFocus()) {
             this.updateSuggestionList(false);
             return suggestions != null;
         } else {
@@ -161,23 +160,22 @@ public class EmojiSuggestionHelper extends IDrawableGuiListener {
         }
 
         public boolean onKeyPressed(KeyEvent event) {
-            int keyCode = event.key();
-            if (keyCode == 265) {
+            if (event.isUp()) {
                 offsetIndex(-1);
                 return true;
-            } else if (keyCode == 264) {
+            } else if (event.isDown()) {
                 offsetIndex(1);
                 return true;
-            } else if (keyCode == 258) {
+            } else if (event.isCycleFocus()) {
                 applySuggestion();
                 return true;
-            } else if ((keyCode == 257 || keyCode == 335)) {
+            } else if (event.isConfirmation()) {
                 applySuggestion();
                 return true;
-            } else if (keyCode == 256) {
+            } else if (event.isEscape()) {
                 removeSuggestion();
                 return true;
-            } else if ((keyCode == 262 || keyCode == 263)) {
+            } else if (event.isRight() || event.isLeft()) {
                 EmojiSuggestionHelper.this.chatScreen.input.setSuggestion("");
                 removeSuggestion();
                 return false;

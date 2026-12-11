@@ -9,7 +9,6 @@ import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.gui.screens.InBedChatScreen;
-import org.lwjgl.glfw.GLFW;
 
 public class EmojifulBedChatScreen extends InBedChatScreen {
 

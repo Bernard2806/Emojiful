@@ -39,7 +39,7 @@ jobs:
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: emojiful-fabric-26.2
+          name: emojiful-fabric-26.3
           path: release/*.jar
           if-no-files-found: error
       - name: Create GitHub Release
@@ -49,4 +49,4 @@ jobs:
           files: release/*.jar
           generate_release_notes: true
           name: ${{ github.ref_name }}
-          body: "Emojiful for Minecraft 26.2 (Fabric)."
+          body: "Emojiful for Minecraft 26.3 (Fabric)."

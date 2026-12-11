@@ -20,13 +20,13 @@ config = "emojiful.mixins.json"
 [[dependencies.emojiful]]
     modId="minecraft"
     type="required"
-    versionRange="[26.2]"
+    versionRange="[26.3]"
     ordering="NONE"
     side="CLIENT"
 
 [[dependencies.emojiful]]
     modId="neoforge"
     type="required"
-    versionRange="[26.2.0.88,)"
+    versionRange="[26.3.0.119,)"
     ordering="NONE"
     side="CLIENT"
